@@ -2,11 +2,20 @@ const db = require("../db/queries");
 
 async function getIndex(req, res, next) {
     try {
-        const usernames = await db.getAllUsernames();
-        console.log("Usernames: ", usernames);
+        const searchItem = req.query.search;
+        let rows = null;
+        if(searchItem){
+            rows = await db.searchUsernames(searchItem);
+        }
+        else{
+            rows = await db.getAllUsernames();
+        }
+
+        const usernames = (rows && rows.map(row => row.username).join(", "))|| "No results found";
         res.render("index", {
             title: "Home",
-            usernames: usernames.map(u => u.username).join(", "),
+            query: rows,
+            usernames: usernames,
         });
     }
     catch (error) {
@@ -15,5 +24,5 @@ async function getIndex(req, res, next) {
 }
 
 module.exports = {
-    getIndex
+    getIndex,
 }

@@ -4,7 +4,12 @@
         <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
-        <h1>Hello</h1>
+        <h1>Search Bar: </h1>
+        <form method="GET">
+            <input type="text" name="search" placeholder="Search usernames">
+            <button type="submit">Search</button>
+        </form>
+        <h1>Results: </h1>
         <p>Usernames: <%= usernames %></p>
         <a href="/new">Create new user</a>
     </body>
