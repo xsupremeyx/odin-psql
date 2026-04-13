@@ -23,6 +23,17 @@ async function getIndex(req, res, next) {
     }
 }
 
+async function getDelete(req, res, next){
+    try {
+        await db.deleteAllUsernames();
+        res.redirect("/");
+    }
+    catch (error) {
+        next(error);
+    }
+}
+
 module.exports = {
     getIndex,
+    getDelete,
 }

@@ -5,7 +5,7 @@ const indexRouter = Router();
 const indexController = require("../controllers/indexController");
 
 // define routes
-
+indexRouter.get("/delete", indexController.getDelete);
 indexRouter.get("/", indexController.getIndex);
 
 module.exports = indexRouter;
