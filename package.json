@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch app.js",
-    "envdev": "node --env-file=.env --watch app.js"
+    "envdev": "node --env-file=.env --watch app.js",
+    "populatedb": "node db/populatedb.js"
   },
   "repository": {
     "type": "git",
