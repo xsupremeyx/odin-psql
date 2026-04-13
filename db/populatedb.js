@@ -1,7 +1,8 @@
 #! /usr/bin/env node
 
 const { Client } = require("pg");
-const DB_PASSWORD = process.env.DATABASE_PASSWORD || "pwd";
+require("dotenv").config();
+const URL = process.argv[2] || `postgresql://${process.env.DATABASE_USER}:${process.env.DATABASE_PASSWORD}@${process.env.DATABASE_HOST}:${process.env.DATABASE_PORT}/${process.env.DATABASE_NAME}`;
 
 const SQL = `
 CREATE TABLE IF NOT EXISTS usernames (
@@ -19,7 +20,7 @@ VALUES
 async function main() {
   console.log("seeding...");
   const client = new Client({
-    connectionString: process.argv[2] || `postgresql://xsupremeyx:${DB_PASSWORD}@localhost:5432/top_users`,
+    connectionString: URL,
   });
   await client.connect();
   await client.query(SQL);
